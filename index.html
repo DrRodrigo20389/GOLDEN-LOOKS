@@ -386,7 +386,7 @@
         Cole sua chave gratuita do Google AI Studio. Ela fica salva apenas neste aparelho.
       </p>
       <label for="apiKeyInput">Gemini API Key</label>
-      <input type="password" id="apiKeyInput" placeholder="AIza..." />
+      <input type="password" id="apiKeyInput" placeholder="Cole sua chave aqui..." />
       <button class="btn" onclick="saveApiKey()">Salvar chave</button>
       <button class="btn secondary" onclick="closeSettings()">Fechar</button>
     </div>
@@ -396,7 +396,8 @@
     const DB_NAME = 'AtelierClosetIA';
     const STORE_PIECES = 'pecas';
     const STORE_LOOKS = 'looks';
-    const GEMINI_MODEL = 'gemini-2.5-flash';
+    const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+    const DEFAULT_API_KEY = 'AQ.Ab8RN6I1UaB_WuQkMqedy1-9Hz-HiOHsNwbdEgvz-0EDN3amTQ';
 
     let db;
     let currentImageBase64 = null;
@@ -463,7 +464,7 @@
     }
 
     function openSettings() {
-      document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_api_key') || '';
+      document.getElementById('apiKeyInput').value = getApiKey();
       document.getElementById('settingsModal').classList.add('open');
     }
     function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
@@ -472,7 +473,9 @@
       if (k) localStorage.setItem('gemini_api_key', k);
       closeSettings();
     }
-    function getApiKey() { return localStorage.getItem('gemini_api_key') || ''; }
+    function getApiKey() {
+      return localStorage.getItem('gemini_api_key') || DEFAULT_API_KEY;
+    }
 
     // Captura e compressão
     document.getElementById('cameraInput').addEventListener('change', function(e) {
