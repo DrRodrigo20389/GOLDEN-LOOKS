@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ATELIER • Closet IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #181615;
+      --muted: #7C736B;
+      --accent: #181615;
+      --accent-soft: #EFEAE4;
+      --gold: #B89B72;
+      --border: #E8E1D9;
+      --radius: 20px;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      padding-bottom: 104px;
+      min-height: 100vh;
+    }
+
+    /* HEADER EDITORIAL */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(250, 248, 245, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand h1 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1;
+    }
+    .brand span {
+      font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-top: 3px; font-weight: 600;
+    }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .pill-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--ink); border-radius: 999px;
+      padding: 7px 12px; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.04em; cursor: pointer;
+    }
+
+    main { max-width: 600px; margin: 0 auto; padding: 18px 16px; }
+    .section { display: none; animation: fadeIn 0.28s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem; font-weight: 500; margin-bottom: 4px;
+    }
+    .section-sub {
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; line-height: 1.45;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(24, 22, 21, 0.03);
+    }
+
+    /* BOTÕES */
+    .btn {
+      width: 100%; border: none; border-radius: 999px; padding: 14px 18px;
+      font-size: 0.86rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; cursor: pointer; transition: 0.2s ease;
+      background: var(--ink); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+    .btn.secondary {
+      background: var(--accent-soft); color: var(--ink);
+      margin-top: 10px;
+    }
+    .btn.outline {
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--ink); margin-top: 8px;
+    }
+    .btn.small {
+      width: auto; padding: 8px 14px; font-size: 0.72rem;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* INPUTS */
+    label {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="password"], select {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+      border-radius: 12px; font-size: 0.9rem; font-family: var(--font-sans);
+      background: var(--bg); color: var(--ink); margin-bottom: 14px;
+      outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--ink); }
+
+    /* UPLOAD / CÂMERA */
+    .upload-zone {
+      border: 1.5px dashed #CFC5B9; border-radius: 16px;
+      padding: 28px 16px; text-align: center; background: var(--bg);
+      margin-bottom: 14px; cursor: pointer; transition: 0.2s;
+    }
+    .upload-zone:hover { border-color: var(--ink); }
+    .upload-zone .icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .upload-zone p { font-size: 0.85rem; font-weight: 600; }
+    .upload-zone small { font-size: 0.74rem; color: var(--muted); }
+
+    .preview-img {
+      width: 100%; max-height: 320px; object-fit: cover;
+      border-radius: 16px; margin-bottom: 12px; display: none;
+      border: 1px solid var(--border);
+    }
+
+    /* FILTROS */
+    .chips {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px;
+      margin-bottom: 12px; scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      white-space: nowrap; cursor: pointer; transition: 0.2s;
+    }
+    .chip.active {
+      background: var(--ink); color: #fff; border-color: var(--ink);
+    }
+
+    /* GRADE DO CLOSET */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .item-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .item-img-wrap { aspect-ratio: 3 / 4; overflow: hidden; background: #F0ECE6; position: relative; }
+    .item-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .item-del {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(6px);
+      border: none; width: 26px; height: 26px; border-radius: 50%;
+      font-size: 0.72rem; cursor: pointer; color: var(--ink);
+    }
+    .item-info { padding: 10px 11px; }
+    .item-info strong {
+      display: block; font-size: 0.8rem; font-weight: 600; line-height: 1.3;
+      margin-bottom: 5px;
+    }
+    .tag-row { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; background: var(--accent-soft); color: var(--muted);
+      padding: 3px 7px; border-radius: 6px;
+    }
+
+    /* EMBARALHADOR */
+    .slot-box {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px; margin-bottom: 10px;
+    }
+    .slot-box img, .slot-empty {
+      width: 72px; height: 90px; border-radius: 12px; object-fit: cover;
+      background: #ECE6DE; flex-shrink: 0;
+    }
+    .slot-empty {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .slot-meta { flex: 1; }
+    .slot-meta span {
+      font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gold); font-weight: 700; display: block; margin-bottom: 3px;
+    }
+    .slot-meta strong { font-size: 0.86rem; font-weight: 600; }
+    .swap-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    /* LOOKS GERADOS */
+    .look-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-top: 14px;
+      box-shadow: 0 8px 24px rgba(24, 22, 21, 0.03);
+    }
+    .look-card h3 {
+      font-family: var(--font-serif); font-size: 1.18rem;
+      font-weight: 600; margin-bottom: 6px;
+    }
+    .look-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
+    .look-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+    .look-thumbs img {
+      width: 74px; height: 96px; object-fit: cover;
+      border-radius: 12px; border: 1px solid var(--border); flex-shrink: 0;
+    }
+
+    .stat-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted);
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .stat-bar strong { color: var(--ink); }
+
+    .status {
+      font-size: 0.8rem; color: var(--gold); text-align: center;
+      margin: 10px 0; min-height: 18px; font-weight: 600;
+    }
+
+    /* BOTTOM NAV FLUTUANTE */
+    nav {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 520px;
+      background: rgba(24, 22, 21, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 999px;
+      display: flex; justify-content: space-around; padding: 10px 8px;
+      z-index: 30; box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+    }
+    nav button {
+      background: none; border: none; color: rgba(255,255,255,0.55);
+      font-family: var(--font-sans); font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; padding: 4px 8px; transition: 0.2s;
+    }
+    nav button span { font-size: 1.05rem; }
+    nav button.active { color: #FFFFFF; }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(24,22,21,0.5);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 24px;
+      padding: 22px; width: 100%; max-width: 400px;
+      border: 1px solid var(--border);
+    }
+    .modal h2 { font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>ATELIER</h1>
+      <span>Personal Stylist IA</span>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn" id="profileBtn" onclick="toggleProfile()">Closet 1</button>
+      <button class="pill-btn" onclick="openSettings()">API</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABA 1: CATALOGAR -->
+    <section id="tab-add" class="section active">
+      <h2 class="section-title">Catalogar peça</h2>
+      <p class="section-sub">Fotografe a peça em um fundo claro ou neutro. A IA identifica cor, estilo, categoria e clima automaticamente.</p>
+
+      <div class="card">
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" />
+        <div class="upload-zone" onclick="document.getElementById('cameraInput').click()">
+          <div class="icon">＋</div>
+          <p>Adicionar foto da peça</p>
+          <small>Câmera ou galeria do celular</small>
+        </div>
+
+        <img id="previewImg" class="preview-img" alt="Pré-visualização" />
+        <div id="addStatus" class="status"></div>
+        <button id="analyzeBtn" class="btn" style="display:none;" onclick="analyzeAndSave()">Catalogar com IA</button>
+      </div>
+    </section>
+
+    <!-- ABA 2: CLOSET -->
+    <section id="tab-closet" class="section">
+      <h2 class="section-title">Meu acervo</h2>
+      <div class="stat-bar">
+        <span><strong id="countPieces">0</strong> peças catalogadas</span>
+        <span id="topColors">—</span>
+      </div>
+
+      <div class="chips" id="catFilters">
+        <button class="chip active" onclick="setFilter('todas', this)">Todas</button>
+        <button class="chip" onclick="setFilter('parte_de_cima', this)">Blusas</button>
+        <button class="chip" onclick="setFilter('parte_de_baixo', this)">Calças & Saias</button>
+        <button class="chip" onclick="setFilter('peca_unica', this)">Vestidos</button>
+        <button class="chip" onclick="setFilter('calcado', this)">Calçados</button>
+        <button class="chip" onclick="setFilter('casaco', this)">Terceira peça</button>
+        <button class="chip" onclick="setFilter('acessorio', this)">Acessórios</button>
+      </div>
+
+      <div id="closetGrid" class="grid"></div>
+      <p id="emptyMsg" style="text-align:center; color:var(--muted); margin-top:34px; display:none; font-size:0.85rem;">
+        Seu acervo está vazio. Toque em <b>Catalogar</b> para começar.
+      </p>
+    </section>
+
+    <!-- ABA 3: EMBARALHAR -->
+    <section id="tab-mix" class="section">
+      <h2 class="section-title">Provador digital</h2>
+      <p class="section-sub">Sorteie combinações do seu próprio closet ou troque apenas uma peça por vez.</p>
+
+      <div class="card">
+        <div id="mixSlots"></div>
+        <button class="btn" onclick="shuffleAll()">Sortear look</button>
+        <button class="btn outline" onclick="saveCurrentMix()">Salvar combinação</button>
+        <div id="mixStatus" class="status"></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: STYLIST IA -->
+    <section id="tab-stylist" class="section">
+      <h2 class="section-title">Curadoria IA</h2>
+      <p class="section-sub">Escolha a ocasião e receba 3 propostas de looks usando apenas o que você já tem.</p>
+
+      <div class="card">
+        <label for="occasionSelect">Ocasião / Vibe</label>
+        <select id="occasionSelect">
+          <option value="Passeio no shopping (casual chic)">Passeio no shopping (casual chic)</option>
+          <option value="Faculdade / escola / dia a dia">Faculdade / escola / dia a dia</option>
+          <option value="Jantar em restaurante">Jantar em restaurante</option>
+          <option value="Festa ou aniversário à noite">Festa ou aniversário à noite</option>
+          <option value="Dia bem quente / praia ou piscina">Dia quente / praia</option>
+          <option value="Clima mais fresco / noite fria">Clima fresco</option>
+        </select>
+
+        <label for="extraNote">Desejo do dia (opcional)</label>
+        <input type="text" id="extraNote" placeholder="Ex: quero usar tênis, vibe minimalista, all black..." />
+
+        <button class="btn" id="stylistBtn" onclick="generateLooks()">Gerar 3 looks</button>
+        <div id="stylistStatus" class="status"></div>
+      </div>
+
+      <div id="looksResult"></div>
+    </section>
+
+    <!-- ABA 5: SALVOS & AGENDA -->
+    <section id="tab-saved" class="section">
+      <h2 class="section-title">Lookbook & Agenda</h2>
+      <p class="section-sub">Seus looks favoritos organizados para planejar a semana.</p>
+      <div id="savedLooksList"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" onclick="switchTab('add', this)"><span>＋</span>Add</button>
+    <button onclick="switchTab('closet', this)"><span>◈</span>Closet</button>
+    <button onclick="switchTab('mix', this)"><span>⟳</span>Mix</button>
+    <button onclick="switchTab('stylist', this)"><span>✦</span>Stylist</button>
+    <button onclick="switchTab('saved', this)"><span>♡</span>Salvos</button>
+  </nav>
+
+  <!-- MODAL API KEY -->
+  <div id="settingsModal" class="modal-bg">
+    <div class="modal">
+      <h2>Configuração</h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px; line-height:1.45;">
+        Cole sua chave gratuita do Google AI Studio. Ela fica salva apenas neste aparelho.
+      </p>
+      <label for="apiKeyInput">Gemini API Key</label>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." />
+      <button class="btn" onclick="saveApiKey()">Salvar chave</button>
+      <button class="btn secondary" onclick="closeSettings()">Fechar</button>
+    </div>
+  </div>
+
+  <script>
+    const DB_NAME = 'AtelierClosetIA';
+    const STORE_PIECES = 'pecas';
+    const STORE_LOOKS = 'looks';
+    const GEMINI_MODEL = 'gemini-2.5-flash';
+
+    let db;
+    let currentImageBase64 = null;
+    let activeFilter = 'todas';
+    let currentProfile = localStorage.getItem('atelier_profile') || 'p1';
+    let currentMix = { top: null, bottom: null, shoe: null };
+
+    function updateProfileBtn() {
+      document.getElementById('profileBtn').textContent = currentProfile === 'p1' ? 'Closet 1' : 'Closet 2';
+    }
+    function toggleProfile() {
+      currentProfile = currentProfile === 'p1' ? 'p2' : 'p1';
+      localStorage.setItem('atelier_profile', currentProfile);
+      currentMix = { top: null, bottom: null, shoe: null };
+      updateProfileBtn();
+      renderCloset();
+      renderMix();
+      renderSavedLooks();
+    }
+
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_PIECES)) d.createObjectStore(STORE_PIECES, { keyPath: 'id' });
+          if (!d.objectStoreNames.contains(STORE_LOOKS)) d.createObjectStore(STORE_LOOKS, { keyPath: 'id' });
+        };
+        req.onsuccess = e => { db = e.target.result; resolve(db); };
+        req.onerror = e => reject(e);
+      });
+    }
+
+    function dbGetAll(store) {
+      return new Promise(res => {
+        const tx = db.transaction(store, 'readonly');
+        const req = tx.objectStore(store).getAll();
+        req.onsuccess = () => res((req.result || []).filter(x => (x.profile || 'p1') === currentProfile));
+      });
+    }
+    function dbPut(store, item) {
+      return new Promise(res => {
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).put({ ...item, profile: currentProfile });
+        tx.oncomplete = () => res();
+      });
+    }
+    function dbDelete(store, id) {
+      return new Promise(res => {
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).delete(id);
+        tx.oncomplete = () => res();
+      });
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      btn.classList.add('active');
+      if (tab === 'closet') renderCloset();
+      if (tab === 'mix') renderMix();
+      if (tab === 'saved') renderSavedLooks();
+    }
+
+    function openSettings() {
+      document.getElementById('apiKeyInput').value = localStorage.getItem('gemini_api_key') || '';
+      document.getElementById('settingsModal').classList.add('open');
+    }
+    function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+    function saveApiKey() {
+      const k = document.getElementById('apiKeyInput').value.trim();
+      if (k) localStorage.setItem('gemini_api_key', k);
+      closeSettings();
+    }
+    function getApiKey() { return localStorage.getItem('gemini_api_key') || ''; }
+
+    // Captura e compressão
+    document.getElementById('cameraInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxSize = 800;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
+          else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          currentImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
+          const prev = document.getElementById('previewImg');
+          prev.src = currentImageBase64;
+          prev.style.display = 'block';
+          document.getElementById('analyzeBtn').style.display = 'inline-flex';
+          document.getElementById('addStatus').textContent = 'Pronta para análise.';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function analyzeAndSave() {
+      const apiKey = getApiKey();
+      if (!apiKey) { openSettings(); return; }
+      if (!currentImageBase64) return;
+
+      const btn = document.getElementById('analyzeBtn');
+      const status = document.getElementById('addStatus');
+      btn.disabled = true;
+      status.textContent = 'Analisando peça com IA...';
+
+      const base64Data = currentImageBase64.split(',')[1];
+      const prompt = `Analise esta peça de roupa e responda APENAS em JSON válido:
+{
+  "nome": "nome curto e elegante (ex: Regata canelada off-white)",
+  "categoria": "parte_de_cima | parte_de_baixo | peca_unica | calcado | casaco | acessorio",
+  "cor": "cor predominante",
+  "estilo": "casual | minimalista | esporte | arrumado | festa | praia",
+  "clima": "calor | fresco | qualquer"
+}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: base64Data } }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message);
+        const info = JSON.parse(data.candidates[0].content.parts[0].text);
+        await dbPut(STORE_PIECES, { id: 'p_' + Date.now(), ...info, img: currentImageBase64 });
+
+        status.textContent = `Adicionado: ${info.nome}`;
+        currentImageBase64 = null;
+        document.getElementById('previewImg').style.display = 'none';
+        btn.style.display = 'none';
+        document.getElementById('cameraInput').value = '';
+      } catch (err) {
+        status.textContent = 'Erro: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function setFilter(cat, el) {
+      activeFilter = cat;
+      document.querySelectorAll('#catFilters .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderCloset();
+    }
+
+    async function renderCloset() {
+      const pieces = await dbGetAll(STORE_PIECES);
+      document.getElementById('countPieces').textContent = pieces.length;
+
+      const colors = {};
+      pieces.forEach(p => { colors[p.cor] = (colors[p.cor] || 0) + 1; });
+      const top = Object.entries(colors).sort((a,b) => b[1]-a[1]).slice(0,2).map(x => x[0]).join(' • ');
+      document.getElementById('topColors').textContent = top ? `Tons: ${top}` : '—';
+
+      const filtered = activeFilter === 'todas' ? pieces : pieces.filter(p => p.categoria === activeFilter);
+      const grid = document.getElementById('closetGrid');
+      const empty = document.getElementById('emptyMsg');
+      grid.innerHTML = '';
+
+      if (!filtered.length) { empty.style.display = 'block'; return; }
+      empty.style.display = 'none';
+
+      filtered.reverse().forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div class="item-img-wrap">
+            <img src="${p.img}" alt="${p.nome}" />
+            <button class="item-del" onclick="removePiece('${p.id}')" title="Remover">✕</button>
+          </div>
+          <div class="item-info">
+            <strong>${p.nome}</strong>
+            <div class="tag-row">
+              <span class="tag">${p.cor}</span>
+              <span class="tag">${p.estilo}</span>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    async function removePiece(id) {
+      await dbDelete(STORE_PIECES, id);
+      renderCloset();
+    }
+
+    async function renderMix() {
+      if (!currentMix.top && !currentMix.bottom && !currentMix.shoe) {
+        await shuffleAll(true);
+        return;
+      }
+      const box = document.getElementById('mixSlots');
+      box.innerHTML = '';
+      const labels = [
+        { key: 'top', title: 'Parte de cima / Vestido' },
+        { key: 'bottom', title: 'Parte de baixo' },
+        { key: 'shoe', title: 'Calçado' }
+      ];
+      labels.forEach(l => {
+        const p = currentMix[l.key];
+        const row = document.createElement('div');
+        row.className = 'slot-box';
+        row.innerHTML = `
+          ${p ? `<img src="${p.img}" />` : `<div class="slot-empty">Vazio</div>`}
+          <div class="slot-meta">
+            <span>${l.title}</span>
+            <strong>${p ? p.nome : 'Sem peça'}</strong>
+          </div>
+          <button class="swap-btn" onclick="shuffleOne('${l.key}')" title="Trocar">⟳</button>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function pickRandom(arr) { return arr.length ? arr[Math.floor(Math.random() * arr.length)] : null; }
+
+    async function shuffleAll(silent) {
+      const pieces = await dbGetAll(STORE_PIECES);
+      currentMix.top = pickRandom(pieces.filter(p => p.categoria === 'parte_de_cima' || p.categoria === 'peca_unica'));
+      currentMix.bottom = pickRandom(pieces.filter(p => p.categoria === 'parte_de_baixo'));
+      currentMix.shoe = pickRandom(pieces.filter(p => p.categoria === 'calcado'));
+      if (!silent) document.getElementById('mixStatus').textContent = 'Nova combinação sorteada.';
+      renderMix();
+    }
+
+    async function shuffleOne(slot) {
+      const pieces = await dbGetAll(STORE_PIECES);
+      if (slot === 'top') currentMix.top = pickRandom(pieces.filter(p => p.categoria === 'parte_de_cima' || p.categoria === 'peca_unica'));
+      if (slot === 'bottom') currentMix.bottom = pickRandom(pieces.filter(p => p.categoria === 'parte_de_baixo'));
+      if (slot === 'shoe') currentMix.shoe = pickRandom(pieces.filter(p => p.categoria === 'calcado'));
+      renderMix();
+    }
+
+    async function saveCurrentMix() {
+      const ids = [currentMix.top, currentMix.bottom, currentMix.shoe].filter(Boolean).map(p => p.id);
+      if (!ids.length) return;
+      await dbPut(STORE_LOOKS, {
+        id: 'l_' + Date.now(),
+        titulo: 'Look do provador',
+        pecas_ids: ids,
+        explicacao: 'Combinação criada manualmente no provador digital.',
+        dia: 'Sem dia definido'
+      });
+      document.getElementById('mixStatus').textContent = 'Salvo no Lookbook.';
+    }
+
+    async function generateLooks() {
+      const apiKey = getApiKey();
+      if (!apiKey) { openSettings(); return; }
+      const pieces = await dbGetAll(STORE_PIECES);
+      const status = document.getElementById('stylistStatus');
+      const resultDiv = document.getElementById('looksResult');
+      if (pieces.length < 2) { status.textContent = 'Adicione pelo menos 2 peças no Closet primeiro.'; return; }
+
+      const occasion = document.getElementById('occasionSelect').value;
+      const extra = document.getElementById('extraNote').value.trim();
+      const btn = document.getElementById('stylistBtn');
+      btn.disabled = true;
+      status.textContent = 'Fazendo a curadoria dos seus looks...';
+      resultDiv.innerHTML = '';
+
+      const catalogText = pieces.map(p => `- ID: ${p.id} | ${p.nome} (${p.categoria}, cor: ${p.cor}, estilo: ${p.estilo}, clima: ${p.clima})`).join('\n');
+      const prompt = `Você é uma consultora de imagem jovem, estilosa e atual (estética Pinterest/editorial).
+Guarda-roupa disponível:
+${catalogText}
+
+Ocasião: ${occasion}.
+Pedido extra: ${extra || 'nenhum'}.
+
+Monte 3 looks usando APENAS os IDs acima. Responda APENAS em JSON válido:
+{
+  "looks": [
+    { "titulo": "Nome editorial do look", "pecas_ids": ["id1", "id2"], "explicacao": "Por que essa proposta funciona e uma dica rápida de styling" }
+  ]
+}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message);
+        const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
+        const byId = Object.fromEntries(pieces.map(p => [p.id, p]));
+        status.textContent = '';
+
+        parsed.looks.forEach((look, idx) => {
+          const thumbs = (look.pecas_ids || []).map(id => byId[id] ? `<img src="${byId[id].img}" />` : '').join('');
+          const el = document.createElement('div');
+          el.className = 'look-card';
+          el.innerHTML = `
+            <h3>${look.titulo}</h3>
+            <p>${look.explicacao}</p>
+            <div class="look-thumbs">${thumbs}</div>
+            <button class="btn outline small" id="fav_${idx}" style="margin-top:10px;">♡ Salvar no Lookbook</button>`;
+          resultDiv.appendChild(el);
+          el.querySelector(`#fav_${idx}`).onclick = async () => {
+            await dbPut(STORE_LOOKS, { id: 'l_' + Date.now() + idx, ...look, dia: 'Sem dia definido' });
+            el.querySelector(`#fav_${idx}`).textContent = '✓ Salvo';
+          };
+        });
+      } catch (err) {
+        status.textContent = 'Erro: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function renderSavedLooks() {
+      const looks = await dbGetAll(STORE_LOOKS);
+      const pieces = await dbGetAll(STORE_PIECES);
+      const byId = Object.fromEntries(pieces.map(p => [p.id, p]));
+      const div = document.getElementById('savedLooksList');
+      div.innerHTML = '';
+
+      if (!looks.length) {
+        div.innerHTML = `<p style="text-align:center;color:var(--muted);margin-top:24px;font-size:0.85rem;">Nenhum look salvo ainda.</p>`;
+        return;
+      }
+
+      looks.reverse().forEach(l => {
+        const thumbs = (l.pecas_ids || []).map(id => byId[id] ? `<img src="${byId[id].img}" />` : '').join('');
+        const dias = ['Sem dia definido', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+        const options = dias.map(d => `<option ${l.dia === d ? 'selected' : ''}>${d}</option>`).join('');
+
+        const el = document.createElement('div');
+        el.className = 'look-card';
+        el.innerHTML = `
+          <h3>${l.titulo}</h3>
+          <p>${l.explicacao}</p>
+          <div class="look-thumbs">${thumbs}</div>
+          <label style="margin-top:10px;">Planejar para</label>
+          <select onchange="updateLookDay('${l.id}', this.value)">${options}</select>
+          <button class="btn secondary small" style="margin-top:0;" onclick="removeLook('${l.id}')">Excluir</button>
+        `;
+        div.appendChild(el);
+      });
+    }
+
+    async function updateLookDay(id, dia) {
+      const looks = await dbGetAll(STORE_LOOKS);
+      const l = looks.find(x => x.id === id);
+      if (l) { l.dia = dia; await dbPut(STORE_LOOKS, l); }
+    }
+    async function removeLook(id) {
+      await dbDelete(STORE_LOOKS, id);
+      renderSavedLooks();
+    }
+
+    updateProfileBtn();
+    initDB();
+  </script>
+</body>
+</html>
