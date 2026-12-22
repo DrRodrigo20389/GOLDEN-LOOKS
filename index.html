@@ -31,7 +31,6 @@
       min-height: 100vh;
     }
 
-    /* HEADER EDITORIAL */
     header {
       position: sticky; top: 0; z-index: 20;
       background: rgba(250, 248, 245, 0.85);
@@ -80,7 +79,6 @@
       box-shadow: 0 8px 24px rgba(24, 22, 21, 0.03);
     }
 
-    /* BOTÕES */
     .btn {
       width: 100%; border: none; border-radius: 999px; padding: 14px 18px;
       font-size: 0.86rem; font-weight: 600; letter-spacing: 0.06em;
@@ -89,20 +87,11 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
     .btn:active { transform: scale(0.98); opacity: 0.9; }
-    .btn.secondary {
-      background: var(--accent-soft); color: var(--ink);
-      margin-top: 10px;
-    }
-    .btn.outline {
-      background: transparent; color: var(--ink);
-      border: 1px solid var(--ink); margin-top: 8px;
-    }
-    .btn.small {
-      width: auto; padding: 8px 14px; font-size: 0.72rem;
-    }
+    .btn.secondary { background: var(--accent-soft); color: var(--ink); margin-top: 10px; }
+    .btn.outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); margin-top: 8px; }
+    .btn.small { width: auto; padding: 8px 14px; font-size: 0.72rem; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* INPUTS */
     label {
       display: block; font-size: 0.72rem; font-weight: 700;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
@@ -116,7 +105,6 @@
     }
     input:focus, select:focus { border-color: var(--ink); }
 
-    /* UPLOAD / CÂMERA */
     .upload-zone {
       border: 1.5px dashed #CFC5B9; border-radius: 16px;
       padding: 28px 16px; text-align: center; background: var(--bg);
@@ -133,7 +121,6 @@
       border: 1px solid var(--border);
     }
 
-    /* FILTROS */
     .chips {
       display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px;
       margin-bottom: 12px; scrollbar-width: none;
@@ -144,11 +131,8 @@
       padding: 7px 14px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
       white-space: nowrap; cursor: pointer; transition: 0.2s;
     }
-    .chip.active {
-      background: var(--ink); color: #fff; border-color: var(--ink);
-    }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* GRADE DO CLOSET */
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .item-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -163,10 +147,7 @@
       font-size: 0.72rem; cursor: pointer; color: var(--ink);
     }
     .item-info { padding: 10px 11px; }
-    .item-info strong {
-      display: block; font-size: 0.8rem; font-weight: 600; line-height: 1.3;
-      margin-bottom: 5px;
-    }
+    .item-info strong { display: block; font-size: 0.8rem; font-weight: 600; line-height: 1.3; margin-bottom: 5px; }
     .tag-row { display: flex; gap: 4px; flex-wrap: wrap; }
     .tag {
       font-size: 0.65rem; font-weight: 600; text-transform: uppercase;
@@ -174,7 +155,6 @@
       padding: 3px 7px; border-radius: 6px;
     }
 
-    /* EMBARALHADOR */
     .slot-box {
       display: flex; align-items: center; gap: 12px;
       background: var(--bg); border: 1px solid var(--border);
@@ -196,20 +176,15 @@
     .slot-meta strong { font-size: 0.86rem; font-weight: 600; }
     .swap-btn {
       background: var(--surface); border: 1px solid var(--border);
-      width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
-      font-size: 0.95rem;
+      width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 0.95rem;
     }
 
-    /* LOOKS GERADOS */
     .look-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; margin-top: 14px;
       box-shadow: 0 8px 24px rgba(24, 22, 21, 0.03);
     }
-    .look-card h3 {
-      font-family: var(--font-serif); font-size: 1.18rem;
-      font-weight: 600; margin-bottom: 6px;
-    }
+    .look-card h3 { font-family: var(--font-serif); font-size: 1.18rem; font-weight: 600; margin-bottom: 6px; }
     .look-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; margin-bottom: 12px; }
     .look-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
     .look-thumbs img {
@@ -226,10 +201,9 @@
 
     .status {
       font-size: 0.8rem; color: var(--gold); text-align: center;
-      margin: 10px 0; min-height: 18px; font-weight: 600;
+      margin: 10px 0; min-height: 18px; font-weight: 600; word-break: break-word;
     }
 
-    /* BOTTOM NAV FLUTUANTE */
     nav {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       width: calc(100% - 28px); max-width: 520px;
@@ -250,7 +224,6 @@
     nav button span { font-size: 1.05rem; }
     nav button.active { color: #FFFFFF; }
 
-    /* MODAL */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(24,22,21,0.5);
       backdrop-filter: blur(6px);
@@ -381,14 +354,16 @@
   <!-- MODAL API KEY -->
   <div id="settingsModal" class="modal-bg">
     <div class="modal">
-      <h2>Configuração</h2>
+      <h2>Configuração da API</h2>
       <p style="font-size:0.82rem; color:var(--muted); margin-bottom:14px; line-height:1.45;">
-        Cole sua chave gratuita do Google AI Studio. Ela fica salva apenas neste aparelho.
+        Cole sua chave do Google AI Studio / Google Cloud. Ela fica salva apenas neste aparelho.
       </p>
       <label for="apiKeyInput">Gemini API Key</label>
-      <input type="password" id="apiKeyInput" placeholder="Cole sua chave aqui..." />
-      <button class="btn" onclick="saveApiKey()">Salvar chave</button>
-      <button class="btn secondary" onclick="closeSettings()">Fechar</button>
+      <input type="text" id="apiKeyInput" placeholder="Cole sua chave aqui..." autocomplete="off" />
+      <div id="keyTestStatus" class="status" style="margin: 4px 0 10px;"></div>
+      <button class="btn" id="saveKeyBtn" onclick="saveApiKey()">Testar e salvar chave</button>
+      <button class="btn secondary" onclick="clearApiKey()">Limpar chave salva</button>
+      <button class="btn outline" onclick="closeSettings()">Fechar</button>
     </div>
   </div>
 
@@ -397,7 +372,6 @@
     const STORE_PIECES = 'pecas';
     const STORE_LOOKS = 'looks';
     const GEMINI_MODEL = 'gemini-3.5-flash-lite';
-    const DEFAULT_API_KEY = 'AQ.Ab8RN6I1UaB_WuQkMqedy1-9Hz-HiOHsNwbdEgvz-0EDN3amTQ';
 
     let db;
     let currentImageBase64 = null;
@@ -463,21 +437,54 @@
       if (tab === 'saved') renderSavedLooks();
     }
 
+    async function callGemini(apiKey, payload) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      return data;
+    }
+
     function openSettings() {
       document.getElementById('apiKeyInput').value = getApiKey();
+      document.getElementById('keyTestStatus').textContent = '';
       document.getElementById('settingsModal').classList.add('open');
     }
     function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
-    function saveApiKey() {
-      const k = document.getElementById('apiKeyInput').value.trim();
-      if (k) localStorage.setItem('gemini_api_key', k);
-      closeSettings();
-    }
-    function getApiKey() {
-      return localStorage.getItem('gemini_api_key') || DEFAULT_API_KEY;
+    function getApiKey() { return (localStorage.getItem('gemini_api_key') || '').trim(); }
+    function clearApiKey() {
+      localStorage.removeItem('gemini_api_key');
+      document.getElementById('apiKeyInput').value = '';
+      document.getElementById('keyTestStatus').textContent = 'Chave removida.';
     }
 
-    // Captura e compressão
+    async function saveApiKey() {
+      const k = document.getElementById('apiKeyInput').value.trim();
+      const status = document.getElementById('keyTestStatus');
+      const btn = document.getElementById('saveKeyBtn');
+      if (!k) { status.textContent = 'Cole uma chave válida.'; return; }
+
+      btn.disabled = true;
+      status.textContent = 'Validando chave com o Google...';
+      try {
+        await callGemini(k, { contents: [{ parts: [{ text: 'ok' }] }] });
+        localStorage.setItem('gemini_api_key', k);
+        status.textContent = 'Chave validada e salva!';
+        setTimeout(closeSettings, 700);
+      } catch (err) {
+        status.textContent = 'Erro: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
     document.getElementById('cameraInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -525,16 +532,10 @@
 }`;
 
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: base64Data } }] }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
+        const data = await callGemini(apiKey, {
+          contents: [{ parts: [{ text: prompt }, { inlineData: { mimeType: 'image/jpeg', data: base64Data } }] }],
+          generationConfig: { responseMimeType: 'application/json' }
         });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error.message);
         const info = JSON.parse(data.candidates[0].content.parts[0].text);
         await dbPut(STORE_PIECES, { id: 'p_' + Date.now(), ...info, img: currentImageBase64 });
 
@@ -689,16 +690,10 @@ Monte 3 looks usando APENAS os IDs acima. Responda APENAS em JSON válido:
 }`;
 
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
+        const data = await callGemini(apiKey, {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
         });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error.message);
         const parsed = JSON.parse(data.candidates[0].content.parts[0].text);
         const byId = Object.fromEntries(pieces.map(p => [p.id, p]));
         status.textContent = '';
