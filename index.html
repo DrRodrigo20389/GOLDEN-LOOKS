@@ -16,7 +16,6 @@
       --gold: #D4AF37;
       --gold-light: #FBF3D5;
       --gold-grad: linear-gradient(135deg, #D4AF37 0%, #F3D98B 50%, #B8860B 100%);
-      --rose: #FDE8EE;
       --border: #EFE5CE;
       --radius: 22px;
       --font-serif: 'Playfair Display', Georgia, serif;
@@ -69,14 +68,9 @@
       from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes shimmer {
-      0% { background-position: -200% 0; }
-      100% { background-position: 200% 0; }
-    }
-    @keyframes kenBurns {
-      0% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.06) translateY(-1.5%); }
-      100% { transform: scale(1) translateY(0); }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
     .section-title { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 700; margin-bottom: 4px; }
@@ -180,38 +174,57 @@
       padding: 3px 7px; border-radius: 6px;
     }
 
-    /* PROVADOR & ANIMAÇÃO */
-    .slot-box {
-      display: flex; align-items: center; gap: 12px;
-      background: #FFFDF8; border: 1px solid var(--border);
-      border-radius: 16px; padding: 9px; margin-bottom: 9px;
+    /* PROVADOR FLAT-LAY VISUAL (GRÁTIS) */
+    .flatlay-stage {
+      background: linear-gradient(180deg, #FFFDF8 0%, #F9F2E1 100%);
+      border: 1.5px solid #EBD89E;
+      border-radius: 20px;
+      padding: 16px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
     }
-    .slot-box img, .slot-empty {
-      width: 68px; height: 84px; border-radius: 12px; object-fit: contain;
-      background: #F7F2E7; flex-shrink: 0;
+    .flatlay-badge {
+      font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 800; color: #9A7409;
+      background: rgba(255,255,255,0.85);
+      padding: 4px 10px; border-radius: 999px; border: 1px solid #EBD89E;
     }
-    .slot-empty { display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--muted); }
-    .slot-meta { flex: 1; }
-    .slot-meta span { font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.1em; color: #B8860B; font-weight: 800; display: block; }
-    .slot-meta strong { font-size: 0.84rem; font-weight: 700; }
-    .swap-btn {
-      background: var(--gold-light); border: 1px solid #E8CF7A;
-      width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-size: 1rem;
+    .flatlay-item {
+      width: 100%; max-width: 240px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      animation: floatSoft 4.5s ease-in-out infinite;
     }
-
-    .tryon-result {
-      margin-top: 12px; border-radius: 18px; overflow: hidden;
-      border: 2px solid var(--gold); background: #181615; display: none; position: relative;
+    .flatlay-item:nth-child(3) { animation-delay: 0.6s; }
+    .flatlay-item:nth-child(4) { animation-delay: 1.2s; }
+    .flatlay-item img {
+      width: 145px; height: 145px; object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid rgba(212,175,55,0.3);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      background: #fff;
+      padding: 4px;
     }
-    .tryon-result img {
-      width: 100%; max-height: 440px; object-fit: cover; display: block;
-      animation: kenBurns 9s ease-in-out infinite;
+    .flatlay-item img.dark-bg { background: #141414; }
+    .flatlay-item.shoe img { width: 115px; height: 95px; }
+    .flatlay-swap {
+      position: absolute; right: 4px;
+      background: var(--surface); border: 1px solid #E8CF7A;
+      width: 34px; height: 34px; border-radius: 50%;
+      cursor: pointer; font-size: 0.95rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     }
-    .tryon-badge {
-      position: absolute; bottom: 10px; left: 10px;
-      background: rgba(28,25,23,0.75); color: #F3D98B;
-      font-size: 0.68rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
-      backdrop-filter: blur(8px);
+    .flatlay-empty {
+      width: 145px; height: 90px; border-radius: 14px;
+      border: 1.5px dashed #DEC67E;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; color: var(--muted); font-weight: 600;
+      background: rgba(255,255,255,0.5);
     }
 
     .look-card {
@@ -264,10 +277,6 @@
       padding: 20px; width: 100%; max-width: 400px; border: 1px solid var(--border);
     }
     .modal h2 { font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 6px; }
-    .avatar-preview {
-      width: 110px; height: 145px; object-fit: cover; border-radius: 14px;
-      margin: 0 auto 10px; display: block; border: 2px solid var(--gold); background: #F7F2E7;
-    }
   </style>
 </head>
 <body>
@@ -278,8 +287,7 @@
       <span>Clube Dourado • Style</span>
     </div>
     <div class="header-actions">
-      <button class="pill-btn gold" id="profileBtn" onclick="toggleProfile()">Closet 1</button>
-      <button class="pill-btn" onclick="openAvatarModal()">Avatar</button>
+      <button class="pill-btn gold" id="profileBtn" onclick="toggleProfile()">Dourado 1</button>
       <button class="pill-btn" onclick="openSettings()">API</button>
     </div>
   </header>
@@ -288,14 +296,14 @@
     <!-- ABA 1: CATALOGAR -->
     <section id="tab-add" class="section active">
       <h2 class="section-title">Catalogar peça ✨</h2>
-      <p class="section-sub">Tire foto da roupa e escolha se quer deixar com <b>fundo branco</b> ou <b>fundo preto</b> (ideal para peças brancas).</p>
+      <p class="section-sub">Tire foto da roupa (ou use a foto já recortada pela galeria do celular) e escolha o fundo branco ou preto.</p>
 
       <div class="card">
         <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" />
         <div class="upload-zone" onclick="document.getElementById('cameraInput').click()">
           <div class="icon">📸</div>
           <p>Abrir câmera ou galeria</p>
-          <small>A IA separa a roupa e cria a ficha sozinha</small>
+          <small>A IA lê a roupa e preenche a ficha sozinha</small>
         </div>
 
         <div class="preview-wrap" id="previewWrap">
@@ -303,13 +311,12 @@
         </div>
 
         <div id="studioControls" style="display:none;">
-          <label>Fundo da foto de estúdio</label>
+          <label>Fundo no Closet</label>
           <div class="bg-toggle">
             <div class="bg-opt active" id="bgWhite" onclick="setStudioBg('branco', this)">⬜ Branco Neutro</div>
             <div class="bg-opt" id="bgBlack" onclick="setStudioBg('preto', this)">⬛ Preto (Peça Branca)</div>
           </div>
-          <button id="cleanBgBtn" class="btn secondary" onclick="isolateClothingBg()">✨ Separar roupa (Estúdio IA)</button>
-          <button id="analyzeBtn" class="btn gold" style="margin-top:8px;" onclick="analyzeAndSave()">Salvar no Closet</button>
+          <button id="analyzeBtn" class="btn gold" onclick="analyzeAndSave()">✨ Catalogar e Salvar</button>
         </div>
 
         <div id="addStatus" class="status"></div>
@@ -340,22 +347,16 @@
       </p>
     </section>
 
-    <!-- ABA 3: PROVADOR / MIX -->
+    <!-- ABA 3: PROVADOR FLAT-LAY -->
     <section id="tab-mix" class="section">
       <h2 class="section-title">Provador Golden 💃</h2>
-      <p class="section-sub">Sorteie looks do closet ou veja a roupa <b>animada no seu corpo</b> usando a foto do seu Avatar.</p>
+      <p class="section-sub">Colagem visual automática no estilo lookbook — toque no botão ⟳ para trocar só uma peça!</p>
 
       <div class="card">
-        <div id="mixSlots"></div>
-        <button class="btn" onclick="shuffleAll()">🎲 Sortear Look</button>
-        <button class="btn gold" style="margin-top:8px;" id="tryonBtn" onclick="tryOnAvatar()">✨ Vestir no meu Avatar</button>
+        <div class="flatlay-stage" id="flatlayStage"></div>
+        <button class="btn gold" onclick="shuffleAll()">🎲 Sortear Novo Look</button>
         <button class="btn outline" onclick="saveCurrentMix()">♡ Salvar combinação</button>
         <div id="mixStatus" class="status"></div>
-
-        <div class="tryon-result" id="tryonResult">
-          <img id="tryonImg" alt="Look no corpo" />
-          <div class="tryon-badge">✨ Preview Lookbook Golden</div>
-        </div>
       </div>
     </section>
 
@@ -417,26 +418,11 @@
     </div>
   </div>
 
-  <!-- MODAL AVATAR -->
-  <div id="avatarModal" class="modal-bg">
-    <div class="modal">
-      <h2>Meu Avatar 💛</h2>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px; text-align:center;">
-        Envie uma foto de corpo inteiro (boa luz) para o provador virtual vestir as roupas em você.
-      </p>
-      <img id="avatarPreview" class="avatar-preview" alt="Avatar" style="display:none;" />
-      <input type="file" id="avatarInput" accept="image/*" style="display:none;" />
-      <button class="btn gold" onclick="document.getElementById('avatarInput').click()">Escolher minha foto</button>
-      <button class="btn secondary" onclick="closeAvatarModal()">Pronto</button>
-    </div>
-  </div>
-
   <script>
     const DB_NAME = 'AtelierGoldenIA';
     const STORE_PIECES = 'pecas';
     const STORE_LOOKS = 'looks';
     const GEMINI_MODEL = 'gemini-3.5-flash-lite';
-    const IMAGE_MODEL = 'gemini-2.0-flash-exp-image-generation';
 
     let db;
     let currentImageBase64 = null;
@@ -504,8 +490,8 @@
       if (tab === 'saved') renderSavedLooks();
     }
 
-    async function callGemini(apiKey, payload, model = GEMINI_MODEL) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    async function callGemini(apiKey, payload) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
@@ -547,40 +533,7 @@
       }
     }
 
-    // AVATAR
-    function openAvatarModal() {
-      const saved = localStorage.getItem('golden_avatar_' + currentProfile);
-      const prev = document.getElementById('avatarPreview');
-      if (saved) { prev.src = saved; prev.style.display = 'block'; }
-      else { prev.style.display = 'none'; }
-      document.getElementById('avatarModal').classList.add('open');
-    }
-    function closeAvatarModal() { document.getElementById('avatarModal').classList.remove('open'); }
-    document.getElementById('avatarInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const maxSize = 800;
-          let w = img.width, h = img.height;
-          if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
-          else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
-          canvas.width = w; canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const b64 = canvas.toDataURL('image/jpeg', 0.8);
-          localStorage.setItem('golden_avatar_' + currentProfile, b64);
-          const prev = document.getElementById('avatarPreview');
-          prev.src = b64; prev.style.display = 'block';
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // FOTO & ESTÚDIO
+    // FOTO
     function setStudioBg(bg, el) {
       currentStudioBg = bg;
       document.querySelectorAll('.bg-opt').forEach(x => x.classList.remove('active'));
@@ -606,44 +559,12 @@
           document.getElementById('previewImg').src = currentImageBase64;
           document.getElementById('previewWrap').style.display = 'block';
           document.getElementById('studioControls').style.display = 'block';
-          document.getElementById('addStatus').textContent = 'Escolha o fundo e salve no Closet!';
+          document.getElementById('addStatus').textContent = 'Escolha o fundo e toque em Catalogar e Salvar!';
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
-
-    async function isolateClothingBg() {
-      const apiKey = getApiKey();
-      if (!apiKey) { openSettings(); return; }
-      if (!currentImageBase64) return;
-      const status = document.getElementById('addStatus');
-      const btn = document.getElementById('cleanBgBtn');
-      btn.disabled = true;
-      status.textContent = '✨ Recortando a roupa no estúdio IA...';
-      const bgDesc = currentStudioBg === 'preto' ? 'pure solid matte black background (#111111)' : 'pure solid clean white background (#FFFFFF)';
-      try {
-        const data = await callGemini(apiKey, {
-          contents: [{
-            parts: [
-              { text: `Extract ONLY the main clothing item from this photo as a crisp flat-lay e-commerce product photo centered on a ${bgDesc}. Remove the person, hands, hanger, and original background completely. Keep exact fabric, color, and details.` },
-              { inlineData: { mimeType: 'image/jpeg', data: currentImageBase64.split(',')[1] } }
-            ]
-          }],
-          generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
-        }, IMAGE_MODEL);
-
-        const imgPart = (data.candidates?.[0]?.content?.parts || []).find(p => p.inlineData);
-        if (!imgPart) throw new Error('A API não retornou uma imagem recortada.');
-        currentImageBase64 = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
-        document.getElementById('previewImg').src = currentImageBase64;
-        status.textContent = '✅ Roupa isolada no estúdio! Agora toque em Salvar no Closet.';
-      } catch (err) {
-        status.textContent = 'Aviso: ' + err.message + ' (você ainda pode salvar a foto normal)';
-      } finally {
-        btn.disabled = false;
-      }
-    }
 
     async function analyzeAndSave() {
       const apiKey = getApiKey();
@@ -725,24 +646,25 @@
       renderCloset();
     }
 
-    // PROVADOR / MIX
+    // PROVADOR FLAT-LAY VISUAL
     async function renderMix() {
       if (!currentMix.top && !currentMix.bottom && !currentMix.shoe) { await shuffleAll(true); return; }
-      const box = document.getElementById('mixSlots');
-      box.innerHTML = '';
+      const stage = document.getElementById('flatlayStage');
+      stage.innerHTML = `<div class="flatlay-badge">✨ Lookbook Golden</div>`;
+
       [
-        { key: 'top', title: 'Parte de cima / Vestido' },
-        { key: 'bottom', title: 'Parte de baixo' },
-        { key: 'shoe', title: 'Calçado' }
-      ].forEach(l => {
-        const p = currentMix[l.key];
-        const row = document.createElement('div');
-        row.className = 'slot-box';
-        row.innerHTML = `
-          ${p ? `<img src="${p.img}" style="background:${p.bg === 'preto' ? '#141414' : '#fff'}" />` : `<div class="slot-empty">Vazio</div>`}
-          <div class="slot-meta"><span>${l.title}</span><strong>${p ? p.nome : 'Sem peça'}</strong></div>
-          <button class="swap-btn" onclick="shuffleOne('${l.key}')">⟳</button>`;
-        box.appendChild(row);
+        { key: 'top', label: 'Parte de cima / Vestido', cls: '' },
+        { key: 'bottom', label: 'Parte de baixo', cls: '' },
+        { key: 'shoe', label: 'Calçado', cls: 'shoe' }
+      ].forEach(slot => {
+        const p = currentMix[slot.key];
+        const wrap = document.createElement('div');
+        wrap.className = `flatlay-item ${slot.cls}`;
+        wrap.innerHTML = `
+          ${p ? `<img src="${p.img}" class="${p.bg === 'preto' ? 'dark-bg' : ''}" title="${p.nome}" />` : `<div class="flatlay-empty">${slot.label}</div>`}
+          <button class="flatlay-swap" onclick="shuffleOne('${slot.key}')" title="Trocar peça">⟳</button>
+        `;
+        stage.appendChild(wrap);
       });
     }
 
@@ -752,7 +674,7 @@
       currentMix.top = pickRandom(pieces.filter(p => p.categoria === 'parte_de_cima' || p.categoria === 'peca_unica'));
       currentMix.bottom = pickRandom(pieces.filter(p => p.categoria === 'parte_de_baixo'));
       currentMix.shoe = pickRandom(pieces.filter(p => p.categoria === 'calcado'));
-      if (!silent) document.getElementById('mixStatus').textContent = '✨ Look sorteado!';
+      if (!silent) document.getElementById('mixStatus').textContent = '✨ Novo look sorteado!';
       renderMix();
     }
     async function shuffleOne(slot) {
@@ -763,50 +685,10 @@
       renderMix();
     }
 
-    async function tryOnAvatar() {
-      const apiKey = getApiKey();
-      if (!apiKey) { openSettings(); return; }
-      const avatar = localStorage.getItem('golden_avatar_' + currentProfile);
-      if (!avatar) { openAvatarModal(); return; }
-      const items = [currentMix.top, currentMix.bottom, currentMix.shoe].filter(Boolean);
-      if (!items.length) { document.getElementById('mixStatus').textContent = 'Sorteie ou adicione peças primeiro!'; return; }
-
-      const status = document.getElementById('mixStatus');
-      const btn = document.getElementById('tryonBtn');
-      const resBox = document.getElementById('tryonResult');
-      btn.disabled = true;
-      resBox.style.display = 'none';
-      status.textContent = '✨ Vestindo o look no seu Avatar Golden...';
-
-      const parts = [
-        { text: 'Dress the exact person from the first photo (keep her face, hair, skin tone, and body proportions identical) wearing all the clothing items shown in the following reference images. Natural editorial fashion photo, bright clean studio light, smiling gently.' },
-        { inlineData: { mimeType: 'image/jpeg', data: avatar.split(',')[1] } }
-      ];
-      items.forEach(item => {
-        parts.push({ inlineData: { mimeType: 'image/jpeg', data: item.img.split(',')[1] } });
-      });
-
-      try {
-        const data = await callGemini(apiKey, {
-          contents: [{ parts }],
-          generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
-        }, IMAGE_MODEL);
-        const imgPart = (data.candidates?.[0]?.content?.parts || []).find(p => p.inlineData);
-        if (!imgPart) throw new Error('Não foi possível gerar o provador agora.');
-        document.getElementById('tryonImg').src = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
-        resBox.style.display = 'block';
-        status.textContent = '💖 Look pronto no seu corpo!';
-      } catch (err) {
-        status.textContent = 'Erro: ' + err.message;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
     async function saveCurrentMix() {
       const ids = [currentMix.top, currentMix.bottom, currentMix.shoe].filter(Boolean).map(p => p.id);
       if (!ids.length) return;
-      await dbPut(STORE_LOOKS, { id: 'l_' + Date.now(), titulo: 'Look do Provador Golden', pecas_ids: ids, explicacao: 'Criado no provador digital.', dia: 'Sem dia definido' });
+      await dbPut(STORE_LOOKS, { id: 'l_' + Date.now(), titulo: 'Look do Provador Golden', pecas_ids: ids, explicacao: 'Criado no provador visual.', dia: 'Sem dia definido' });
       document.getElementById('mixStatus').textContent = '💖 Salvo em Salvos!';
     }
 
